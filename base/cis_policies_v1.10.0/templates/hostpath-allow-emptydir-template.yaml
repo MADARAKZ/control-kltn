@@ -1,0 +1,36 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: hostpathallowemptydir
+  annotations:
+    argocd.argoproj.io/sync-wave: '-1'
+spec:
+  crd:
+    spec:
+      names:
+        kind: HostpathAllowEmptydir
+      validation:
+        legacySchema: false
+        openAPIV3Schema:
+          type: object
+          properties:
+            allowedVolumes:
+              type: array
+              items:
+                type: string
+            disallowedVolumes:
+              type: array
+              items:
+                type: string
+  targets:
+  - target: admission.k8s.gatekeeper.sh
+    rego: |
+      package hostpathallowemptydir
+
+      violation[{"msg": msg}] {
+        input.review.kind.kind == "Job"
+        vol := input.review.object.spec.template.spec.volumes[_]
+        hostPath := object.get(vol, "hostPath", null)
+        hostPath != null
+        msg := sprintf("Job %s uses disallowed hostPath volume %s", [input.review.object.metadata.name, vol.name])
+      }

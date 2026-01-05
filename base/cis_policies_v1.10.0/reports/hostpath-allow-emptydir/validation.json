@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-01-05T17:12:14.400047Z",
+  "policy_spec": {
+    "policy_id": "hostpath-allow-emptydir",
+    "policy_type": "hostpath-allow-emptydir",
+    "intent": "create",
+    "description": "Trong namespace demo-project, t\u1ea1o policy cho worker job: cho ph\u00e9p s\u1eed d\u1ee5ng emptyDir volume, nh\u01b0ng c\u1ea5m s\u1eed d\u1ee5ng hostPath",
+    "target_kinds": [
+      "Job"
+    ],
+    "namespaces": {
+      "include": [
+        "demo-project"
+      ],
+      "exclude": [
+        "kube-system",
+        "gatekeeper-system"
+      ]
+    },
+    "enforcement": "deny",
+    "parameters": {
+      "allowedVolumes": [
+        "emptyDir"
+      ],
+      "disallowedVolumes": [
+        "hostPath"
+      ]
+    },
+    "references": [],
+    "locale": null
+  },
+  "static_validation": [
+    {
+      "tool": "kubeconform",
+      "target": "/tmp/mcp-4qbz2wqm/base/cis_policies_v1.10.0/templates/hostpath-allow-emptydir-template.yaml",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "tool": "kubeconform",
+      "target": "/tmp/mcp-4qbz2wqm/base/cis_policies_v1.10.0/constraints/hostpath-allow-emptydir-constraint.yaml",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "llm_validation": {
+    "valid": true,
+    "score": 95,
+    "errors": [],
+    "warnings": [
+      "Parameters allowedVolumes and disallowedVolumes are defined but not used in the Rego policy."
+    ],
+    "suggestions": [
+      "If you want to enforce the allowedVolumes list, add logic to check that each volume is in input.parameters.allowedVolumes.",
+      "If you want to enforce the disallowedVolumes list, add logic to check that no volume is in input.parameters.disallowedVolumes."
+    ],
+    "corrected_rego": null,
+    "corrected_schema": null,
+    "corrected_constraint_spec": null
+  }
+}
