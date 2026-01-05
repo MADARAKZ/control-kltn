@@ -1,0 +1,23 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: HostpathAllowEmptydir
+metadata:
+  name: hostpathallowemptydir
+  annotations:
+    argocd.argoproj.io/sync-wave: '0'
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+spec:
+  enforcementAction: deny
+  match:
+    kinds:
+    - apiGroups:
+      - batch
+      kinds:
+      - Job
+    excludedNamespaces:
+    - kube-system
+    - gatekeeper-system
+  parameters:
+    allowedVolumes:
+    - emptyDir
+    disallowedVolumes:
+    - hostPath
