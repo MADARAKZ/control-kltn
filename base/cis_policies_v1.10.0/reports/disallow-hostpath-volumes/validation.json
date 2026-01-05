@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-01-05T18:36:40.814619Z",
+  "policy_spec": {
+    "policy_id": "disallow-hostpath-volumes",
+    "policy_type": "disallow-hostpath-volumes",
+    "intent": "create",
+    "description": "T\u1ea1o policy \u0111\u1ec3 trong namespace demo-project: - Cho ph\u00e9p s\u1eed d\u1ee5ng emptyDir volumes (temporary storage) - Cho ph\u00e9p s\u1eed d\u1ee5ng PVC (PersistentVolumeClaim) volumes (persistent storage) - C\u1ea5m s\u1eed d\u1ee5ng hostPath volumes (security risk - mount host filesystem) - Policy n\u00e0y s\u1ebd:   - \u00c1p d\u1ee5ng cho t\u1ea5t c\u1ea3 workloads m\u1edbi (Pod, Deployment, StatefulSet, Job, CronJob)   - Audit workloads hi\u1ec7n c\u00f3 (s\u1ebd ph\u00e1t hi\u1ec7n legacy-app vi ph\u1ea1m)   - Kh\u00f4ng \u1ea3nh h\u01b0\u1edfng \u0111\u1ebfn c\u00e1c workloads \u0111\u00e3 h\u1ee3p l\u1ec7 (web-frontend, api-backend, postgres-db, data-processor-job, backup-cronjob)   - Enforcement mode: deny (ch\u1eb7n workloads m\u1edbi vi ph\u1ea1m)   - Namespace scope: ch\u1ec9 \u00e1p d\u1ee5ng cho demo-project",
+    "target_kinds": [
+      "Pod",
+      "Deployment",
+      "StatefulSet",
+      "Job",
+      "CronJob"
+    ],
+    "namespaces": {
+      "include": [
+        "demo-project"
+      ],
+      "exclude": [
+        "kube-system",
+        "gatekeeper-system"
+      ]
+    },
+    "enforcement": "deny",
+    "parameters": {
+      "allowedVolumeTypes": [
+        "emptyDir",
+        "persistentVolumeClaim"
+      ],
+      "disallowedVolumeTypes": [
+        "hostPath"
+      ]
+    },
+    "references": [],
+    "locale": null
+  },
+  "static_validation": [
+    {
+      "tool": "kubeconform",
+      "target": "/tmp/mcp-_0sa7oyy/base/cis_policies_v1.10.0/templates/disallow-hostpath-volumes-template.yaml",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "tool": "kubeconform",
+      "target": "/tmp/mcp-_0sa7oyy/base/cis_policies_v1.10.0/constraints/disallow-hostpath-volumes-constraint.yaml",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "llm_validation": {
+    "valid": true,
+    "score": 100,
+    "errors": [],
+    "warnings": [
+      "LLM validation unavailable: object of type 'NoneType' has no len()"
+    ],
+    "suggestions": [],
+    "corrected_rego": null,
+    "corrected_schema": null,
+    "corrected_constraint_spec": null
+  }
+}
