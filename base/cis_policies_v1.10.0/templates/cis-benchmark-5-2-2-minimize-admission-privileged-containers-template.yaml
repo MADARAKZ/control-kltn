@@ -1,0 +1,54 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: cisbenchmark522minimizeadmissionprivilegedcontainers
+  annotations:
+    argocd.argoproj.io/sync-wave: '-1'
+spec:
+  crd:
+    spec:
+      names:
+        kind: CisBenchmark522MinimizeAdmissionPrivilegedContainers
+      validation:
+        legacySchema: false
+        openAPIV3Schema:
+          openAPIV3Schema:
+            type: object
+            properties:
+              exemptPods:
+                type: array
+                items:
+                  type: string
+  targets:
+  - target: admission.k8s.gatekeeper.sh
+    rego: |
+      package cisbenchmark522minimizeadmissionprivilegedcontainers
+
+      violation[{
+        "msg": msg,
+        "details": details
+      }] {
+        # Handle workloads that use a pod template (Deployments, StatefulSets)
+        container := input.review.object.spec.template.spec.containers[_]
+        container.securityContext.privileged == true
+        not exempt(container)
+        msg := sprintf("Privileged container %s in pod %s is not allowed", [container.name, input.review.object.metadata.name])
+        details := {"container": container.name, "pod": input.review.object.metadata.name}
+      }
+
+      violation[{
+        "msg": msg,
+        "details": details
+      }] {
+        # Handle plain Pods
+        container := input.review.object.spec.containers[_]
+        container.securityContext.privileged == true
+        not exempt(container)
+        msg := sprintf("Privileged container %s in pod %s is not allowed", [container.name, input.review.object.metadata.name])
+        details := {"container": container.name, "pod": input.review.object.metadata.name}
+      }
+
+      exempt(container) {
+        # Exempt pods that match any name in the exemptPods list
+        input.parameters.exemptPods[_] == container.name
+      }
