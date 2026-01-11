@@ -1,0 +1,24 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: cis522privilegedcontainers
+  annotations:
+    argocd.argoproj.io/sync-wave: '-1'
+spec:
+  crd:
+    spec:
+      names:
+        kind: Cis522PrivilegedContainers
+      validation:
+        legacySchema: false
+        openAPIV3Schema:
+          type: object
+          properties: {}
+  targets:
+  - target: admission.k8s.gatekeeper.sh
+    rego: |-
+      package cis522privilegedcontainers
+
+      violation[{"msg": msg}] {
+        msg := "Policy logic not implemented"
+      }
