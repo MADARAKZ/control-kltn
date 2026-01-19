@@ -1,0 +1,44 @@
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: cisprivilegedcontainers
+  annotations:
+    argocd.argoproj.io/sync-wave: '-1'
+spec:
+  crd:
+    spec:
+      names:
+        kind: CisPrivilegedContainers
+      validation:
+        openAPIV3Schema:
+          type: object
+          properties:
+            exemptImages:
+              type: array
+              items:
+                type: string
+  targets:
+  - target: admission.k8s.gatekeeper.sh
+    rego: |
+      package cisprivilegedcontainers
+
+      violation[{"msg": msg}] {
+          container := input.review.object.spec.containers[_]
+          privileged := object.get(container, "securityContext", {})["privileged"]
+          privileged == true
+          not exempt(container.image)
+          msg := sprintf("Privileged container %s in pod %s is not allowed", [container.name, input.review.object.metadata.name])
+      }
+
+      violation[{"msg": msg}] {
+          container := input.review.object.spec.template.spec.containers[_]
+          privileged := object.get(container, "securityContext", {})["privileged"]
+          privileged == true
+          not exempt(container.image)
+          kind := input.review.object.kind
+          msg := sprintf("Privileged container %s in %s %s is not allowed", [container.name, kind, input.review.object.metadata.name])
+      }
+
+      exempt(image) {
+          input.parameters.exemptImages[_] == image
+      }

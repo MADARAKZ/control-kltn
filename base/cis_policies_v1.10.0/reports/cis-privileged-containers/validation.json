@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-01-19T19:50:02.884950Z",
+  "policy_spec": {
+    "policy_id": "cis-privileged-containers",
+    "policy_type": "cis-privileged-containers",
+    "intent": "create",
+    "description": "T\u1ea1o policy tu\u00e2n th\u1ee7 CIS Benchmark 5.2.2 - Minimize the admission of privileged containers. - C\u1ea5m to\u00e0n b\u1ed9 pod ch\u1ea1y privileged, \u00c1p d\u1ee5ng cho to\u00e0n b\u1ed9 namespace. EXEMPTIONS: calico-node v\u00e0 namespace monitor",
+    "target_kinds": [
+      "Pod",
+      "Deployment",
+      "StatefulSet"
+    ],
+    "namespaces": {
+      "include": [],
+      "exclude": [
+        "kube-system",
+        "gatekeeper-system",
+        "monitor"
+      ]
+    },
+    "enforcement": "deny",
+    "parameters": {
+      "exemptImages": [
+        "calico-node"
+      ]
+    },
+    "references": [],
+    "locale": null
+  },
+  "static_validation": [
+    {
+      "tool": "kubeconform",
+      "target": "/tmp/mcp-2lbbjsnc/base/cis_policies_v1.10.0/templates/cis-privileged-containers-template.yaml",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "tool": "kubeconform",
+      "target": "/tmp/mcp-2lbbjsnc/base/cis_policies_v1.10.0/constraints/cis-privileged-containers-constraint.yaml",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "llm_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "LLM validation unavailable: object of type 'NoneType' has no len()"
+    ],
+    "suggestions": [],
+    "corrected_rego": null,
+    "corrected_schema": null,
+    "corrected_constraint_spec": null
+  }
+}
