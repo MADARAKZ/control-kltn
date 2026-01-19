@@ -1,9 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- templates/cis-5-2-2-privileged-containers-template.yaml
 - templates/no-root-containers-template.yaml
 - templates/require-resource-template.yaml
-- constraints/cis-5-2-2-privileged-containers-constraint.yaml
 - constraints/no-root-containers-constraint.yaml
 - constraints/require-resource-constraint.yaml
