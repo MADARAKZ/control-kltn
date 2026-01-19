@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-01-19T20:04:17.205893Z",
+  "policy_spec": {
+    "policy_id": "cis-privileged-containers",
+    "policy_type": "cis-privileged-containers",
+    "intent": "create",
+    "description": "T\u1ea1o policy tu\u00e2n th\u1ee7 CIS Benchmark 5.2.2 - Minimize the admission of privileged containers. - C\u1ea5m to\u00e0n b\u1ed9 pod ch\u1ea1y privileged, \u00c1p d\u1ee5ng cho to\u00e0n b\u1ed9 namespace. EXEMPTIONS: namespace monitor, calico-nodes",
+    "target_kinds": [
+      "Pod",
+      "Deployment",
+      "StatefulSet"
+    ],
+    "namespaces": {
+      "include": [],
+      "exclude": [
+        "monitor",
+        "calico-nodes"
+      ]
+    },
+    "enforcement": "deny",
+    "parameters": {
+      "allowPrivileged": false
+    },
+    "references": [],
+    "locale": null
+  },
+  "static_validation": [
+    {
+      "tool": "kubeconform",
+      "target": "/tmp/mcp-ui1797jm/base/cis_policies_v1.10.0/templates/cis-privileged-containers-template.yaml",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "tool": "kubeconform",
+      "target": "/tmp/mcp-ui1797jm/base/cis_policies_v1.10.0/constraints/cis-privileged-containers-constraint.yaml",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "llm_validation": {
+    "valid": false,
+    "score": 0,
+    "errors": [],
+    "warnings": [],
+    "suggestions": [],
+    "corrected_rego": null,
+    "corrected_schema": null,
+    "corrected_constraint_spec": null
+  }
+}
